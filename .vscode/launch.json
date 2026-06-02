@@ -1,0 +1,24 @@
+{
+    // Utilisez IntelliSense pour en savoir plus sur les attributs possibles.
+    // Pointez pour afficher la description des attributs existants.
+    // Pour plus d'informations, visitez : https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach ESP32-S3 Zephyr OpenOCD",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "external",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+            "gdbPath": "C:/Users/rfi/zephyr-sdk-1.0.1/gnu/xtensa-espressif_esp32s3_zephyr-elf/bin/xtensa-espressif_esp32s3_zephyr-elf-gdb-py.exe",
+            "gdbTarget": "localhost:3333",
+            "runToEntryPoint": "main",
+            "preLaunchTask": "debugServer",
+            "postAttachCommands": [
+                "monitor reset halt",
+                "break main"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+description: Silicon Labs Si4703 FM radio receiver
+
+compatible: "silabs,si4703"
+
+include: i2c-device.yaml
+
+properties:
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: GPIO connected to active-low RST pin
+
+  sen-gpios:
+    type: phandle-array
+    required: false
+    description: Optional GPIO connected to SEN, driven high during reset to select 2-wire mode
+
+  sdio-gpios:
+    type: phandle-array
+    required: false
+    description: Optional GPIO connected to SDIO/SDA, driven low during reset to select 2-wire mode
+
+  int-gpios:
+    type: phandle-array
+    required: false
+    description: GPIO connected to SI4703 GPIO2 interrupt output

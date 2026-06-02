@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "debugServer",
+            "type": "shell",
+            "isBackground": true,
+            "command": "D:\\stm32_zephyr\\zephyrproject\\.venv\\Scripts\\activate.bat && west flash && west debugserver",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": [
+                        "/d",
+                        "/c"
+                    ]
+                }
+            },
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "."
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Launch debug server",
+                    "endsPattern": "Listening on port 3333"
+                }
+            }
+        }
+    ]
+}

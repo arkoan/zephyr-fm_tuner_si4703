@@ -1,0 +1,3 @@
+source "Kconfig.zephyr"
+
+rsource "drivers/si4703/Kconfig"

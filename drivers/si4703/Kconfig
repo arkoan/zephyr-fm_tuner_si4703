@@ -1,0 +1,15 @@
+config SI4703
+	bool "SI4703 FM radio receiver"
+	default y if DT_HAS_SILABS_SI4703_ENABLED
+	depends on I2C
+	depends on GPIO
+	help
+	  Enable SI4703 FM radio receiver driver.
+
+if SI4703
+
+module = SI4703
+module-str = si4703
+source "subsys/logging/Kconfig.template.log_config"
+
+endif

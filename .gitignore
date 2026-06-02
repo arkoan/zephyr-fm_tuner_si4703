@@ -1,0 +1,14 @@
+# Répertoire de build Zephyr/CMake
+build/
+
+# Documentation générée (Doxygen)
+docs/html/
+docs/latex/
+
+# Fichiers temporaires
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
