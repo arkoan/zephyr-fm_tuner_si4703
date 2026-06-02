@@ -362,7 +362,24 @@ bool start_si4703(void) {
     return false;
   }
 
-  /* 7 — Déblocage des threads (un jeton par thread). */
+  /*
+   * 7 — Épinglage des threads applicatifs sur CPU1 (APP_CPU).
+   *
+   * Les trois threads sont bloqués sur radio_ready_sem : on peut modifier
+   * leur affinité CPU en toute sécurité avant de les débloquer.
+   * CPU0 (PRO_CPU) est ainsi libéré pour le noyau et la séquence d'init.
+   * Nécessite CONFIG_SMP=y, CONFIG_MP_NUM_CPUS=2, CONFIG_SCHED_CPU_MASK=y.
+   */
+  k_thread_cpu_mask_clear(rssi_tid);
+  k_thread_cpu_mask_enable(rssi_tid, 1);
+
+  k_thread_cpu_mask_clear(station_tid);
+  k_thread_cpu_mask_enable(station_tid, 1);
+
+  k_thread_cpu_mask_clear(rds_tid);
+  k_thread_cpu_mask_enable(rds_tid, 1);
+
+  /* 8 — Déblocage des threads (un jeton par thread). */
   k_sem_give(&radio_ready_sem); /* rssi_thread    */
   k_sem_give(&radio_ready_sem); /* station_thread */
   k_sem_give(&radio_ready_sem); /* rds_thread     */
